@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>MHQ Sambung Ayat Juz 30</title>
+<meta name="claude:search" content="Permainan kartu balik untuk lomba Musabaqah Hifzhil Qur’an (MHQ) sambung ayat Juz 30. Panitia memilih tiga kelas, peserta memilih nomor kartu, kartu dibalik menampilkan potongan ayat, lalu kunci jawaban dibuka. Tampilan penuh warna untuk anak-anak.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Fredoka,system-ui,sans-serif;min-height:100vh;color:#fff;background:linear-gradient(135deg,#ff6b6b,#feca57,#48dbfb,#1dd1a1,#a55eea,#ff9ff3);background-size:400% 400%;animation:bg 18s ease infinite;padding:14px}
+@keyframes bg{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+.wrap{max-width:1100px;margin:0 auto}
+h1{margin:4px 0 2px;text-align:center;font-size:clamp(1.4rem,4vw,2.4rem);text-shadow:0 3px 0 rgba(0,0,0,.2)}
+.sub{text-align:center;margin:0 0 12px;font-weight:600;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.tab{border:0;border-radius:18px;padding:10px 18px;font:700 1rem Fredoka;color:#fff;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.25);opacity:.75}
+.tab small{display:block;font-weight:400;font-size:.72rem}
+.tab.on{opacity:1;transform:translateY(-2px);outline:4px solid #fff}
+.t1{background:#ee5a24}.t2{background:#0984e3}.t3{background:#8e44ad}
+.bar{background:rgba(255,255,255,.92);color:#2d3436;border-radius:20px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 6px 0 rgba(0,0,0,.15);margin-bottom:14px}
+.pn{font-size:clamp(1.3rem,3.5vw,2rem);font-weight:700}
+.pn b{background:#ff3f81;color:#fff;border-radius:14px;padding:0 14px}
+.dots{display:flex;gap:6px;align-items:center;font-weight:600}
+.dot{width:22px;height:22px;border-radius:50%;background:#dfe6e9;border:3px solid #b2bec3}
+.dot.f{background:#1dd1a1;border-color:#10ac84}
+.btn{border:0;border-radius:16px;padding:10px 18px;font:700 1rem Fredoka;cursor:pointer;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.next{background:#10ac84;font-size:1.15rem;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.rst{background:#576574}.rst.arm{background:#e74c3c}
+.msg{text-align:center;font-weight:700;margin:0 0 12px;font-size:1.1rem;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px}
+.c{aspect-ratio:3/4;border:0;border-radius:20px;color:#fff;font:700 clamp(2rem,6vw,3rem) Fredoka;cursor:pointer;box-shadow:0 7px 0 rgba(0,0,0,.28),inset 0 0 0 5px rgba(255,255,255,.55);text-shadow:0 3px 0 rgba(0,0,0,.25);transition:transform .15s}
+.c:hover:not(:disabled){transform:translateY(-6px) rotate(-3deg)}
+.c.used{background:#dfe6e9!important;color:#636e72;box-shadow:none;text-shadow:none;cursor:default;font-size:1rem;opacity:.85}
+.c.used b{display:block;font-size:2rem}
+.c.lock{filter:grayscale(.6);cursor:not-allowed}
+.ov{position:fixed;inset:0;background:rgba(20,10,50,.78);display:none;align-items:center;justify-content:center;padding:14px;z-index:9;overflow:auto}
+.ov.on{display:flex}
+.scene{perspective:1600px;width:min(960px,100%)}
+.card3d{position:relative;transition:transform .9s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;min-height:min(80vh,620px)}
+.card3d.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;box-shadow:0 12px 0 rgba(0,0,0,.3)}
+.front{font:700 clamp(7rem,30vw,15rem)/1 Fredoka;color:#fff;border:10px solid #fff;text-shadow:0 8px 0 rgba(0,0,0,.25)}
+.back{transform:rotateY(180deg);background:#fffbe6;color:#2d3436;border:10px solid var(--cc,#ff6b6b);overflow:auto;justify-content:flex-start;text-align:center}
+.tag{background:var(--cc,#ff6b6b);color:#fff;border-radius:30px;padding:6px 18px;font-weight:700;font-size:1.05rem}
+.ref{font-weight:700;font-size:1.4rem;margin:10px 0 0}
+.ar{font-family:Amiri,"Traditional Arabic",serif;direction:rtl;font-size:clamp(2.2rem,6.5vw,4.4rem);line-height:2.1;margin:6px 0;font-weight:700}
+.lbl{font-size:1.05rem;color:#d63031;font-weight:700}
+.ans{display:none;background:#d4f8e8;border:4px dashed #10ac84;border-radius:20px;padding:6px 14px;width:100%;margin-top:6px}
+.ans.on{display:block}
+.row{display:flex;gap:10px;margin:10px 0 0;flex-wrap:wrap;justify-content:center}
+.show{background:#10ac84}.cls{background:#e17055}
+.back .row{margin-top:auto;padding-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🌟 MHQ Sambung Ayat Juz 30 🌟</h1>
+<p class="sub">Pilih nomor kartu, balik, dan sambung ayatnya!</p>
+<div class="tabs" id="tabs"></div>
+<div class="bar" id="bar"></div>
+<p class="msg" id="msg"></p>
+<div class="grid" id="grid"></div>
+</div>
+<div class="ov" id="ov"><div class="scene"><div class="card3d" id="cd">
+<div class="face front" id="fr"></div>
+<div class="face back" id="bk">
+<span class="tag" id="tg"></span>
+<p class="ref" id="rf"></p>
+<div class="lbl">Sambunglah ayat berikutnya setelah:</div>
+<div class="ar" id="qa"></div>
+<div class="ans" id="an"><div class="lbl" id="al"></div><div class="ar" id="aa"></div></div>
+<div class="row"><button class="btn show" id="sb">👀 Lihat Kunci Jawaban</button><button class="btn cls" id="cb">✔ Selesai</button></div>
+</div></div></div></div>
+<script>
+const C={
+1:{t:"Kelas 1",r:"An-Nas – Al-‘Adiyat",c:"#ee5a24",S:[
+["An-Nas",4,["مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ","الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ","مِنَ الْجِنَّةِ وَالنَّاسِ"],[4,5]],
+["Al-Falaq",4,["وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ","وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ"],[4]],
+["Al-Lahab",4,["وَامْرَأَتُهُ حَمَّالَةَ الْحَطَبِ","فِي جِيدِهَا حَبْلٌ مِّن مَّسَدٍ"],[4]],
+["Al-Kafirun",4,["وَلَا أَنَا عَابِدٌ مَّا عَبَدتُّمْ","وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ","لَكُمْ دِينُكُمْ وَلِيَ دِينِ"],[4,5]],
+["Al-Ma’un",4,["فَوَيْلٌ لِّلْمُصَلِّينَ","الَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ","الَّذِينَ هُمْ يُرَاءُونَ","وَيَمْنَعُونَ الْمَاعُونَ"],[4,5,6]],
+["Al-Fil",4,["تَرْمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ","فَجَعَلَهُمْ كَعَصْفٍ مَّأْكُولٍ"],[4]],
+["Al-Humazah",5,["وَمَا أَدْرَاكَ مَا الْحُطَمَةُ","نَارُ اللَّهِ الْمُوقَدَةُ","الَّتِي تَطَّلِعُ عَلَى الْأَفْئِدَةِ","إِنَّهَا عَلَيْهِم مُّؤْصَدَةٌ"],[5,7]],
+["At-Takatsur",5,["كَلَّا لَوْ تَعْلَمُونَ عِلْمَ الْيَقِينِ","لَتَرَوُنَّ الْجَحِيمَ","ثُمَّ لَتَرَوُنَّهَا عَيْنَ الْيَقِينِ","ثُمَّ لَتُسْأَلُنَّ يَوْمَئِذٍ عَنِ النَّعِيمِ"],[5,6,7]],
+["Al-Qari’ah",6,["فَأَمَّا مَن ثَقُلَتْ مَوَازِينُهُ","فَهُوَ فِي عِيشَةٍ رَّاضِيَةٍ","وَأَمَّا مَنْ خَفَّتْ مَوَازِينُهُ","فَأُمُّهُ هَاوِيَةٌ"],[6,8]],
+["Al-‘Adiyat",6,["إِنَّ الْإِنسَانَ لِرَبِّهِ لَكَنُودٌ","وَإِنَّهُ عَلَىٰ ذَٰلِكَ لَشَهِيدٌ"],[6]],
+["Al-‘Adiyat",9,["أَفَلَا يَعْلَمُ إِذَا بُعْثِرَ مَا فِي الْقُبُورِ","وَحُصِّلَ مَا فِي الصُّدُورِ","إِنَّ رَبَّهُم بِهِمْ يَوْمَئِذٍ لَّخَبِيرٌ"],[9,10]]]},
+2:{t:"Kelas 2",r:"Az-Zalzalah – Al-Lail",c:"#0984e3",S:[
+["Az-Zalzalah",4,["يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا","بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا","يَوْمَئِذٍ يَصْدُرُ النَّاسُ أَشْتَاتًا لِّيُرَوْا أَعْمَالَهُمْ","فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ","وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ"],[4,6,7]],
+["Al-Bayyinah",7,["إِنَّ الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ أُولَٰئِكَ هُمْ خَيْرُ الْبَرِيَّةِ","جَزَاؤُهُمْ عِندَ رَبِّهِمْ جَنَّاتُ عَدْنٍ تَجْرِي مِن تَحْتِهَا الْأَنْهَارُ خَالِدِينَ فِيهَا أَبَدًا ۖ رَّضِيَ اللَّهُ عَنْهُمْ وَرَضُوا عَنْهُ ۚ ذَٰلِكَ لِمَنْ خَشِيَ رَبَّهُ"],[7]],
+["Al-Qadr",4,["تَنَزَّلُ الْمَلَائِكَةُ وَالرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم مِّن كُلِّ أَمْرٍ","سَلَامٌ هِيَ حَتَّىٰ مَطْلَعِ الْفَجْرِ"],[4]],
+["Al-‘Alaq",6,["كَلَّا إِنَّ الْإِنسَانَ لَيَطْغَىٰ","أَن رَّآهُ اسْتَغْنَىٰ"],[6]],
+["Al-‘Alaq",9,["أَرَأَيْتَ الَّذِي يَنْهَىٰ","عَبْدًا إِذَا صَلَّىٰ"],[9]],
+["Al-‘Alaq",16,["نَاصِيَةٍ كَاذِبَةٍ خَاطِئَةٍ","فَلْيَدْعُ نَادِيَهُ","سَنَدْعُ الزَّبَانِيَةَ","كَلَّا لَا تُطِعْهُ وَاسْجُدْ وَاقْتَرِب"],[16,18]],
+["At-Tin",5,["ثُمَّ رَدَدْنَاهُ أَسْفَلَ سَافِلِينَ","إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ فَلَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍ","فَمَا يُكَذِّبُكَ بَعْدُ بِالدِّينِ","أَلَيْسَ اللَّهُ بِأَحْكَمِ الْحَاكِمِينَ"],[5,7]],
+["Asy-Syarh",5,["فَإِنَّ مَعَ الْعُسْرِ يُسْرًا","إِنَّ مَعَ الْعُسْرِ يُسْرًا","فَإِذَا فَرَغْتَ فَانصَبْ","وَإِلَىٰ رَبِّكَ فَارْغَبْ"],[5,7]],
+["Adh-Dhuha",5,["وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ","أَلَمْ يَجِدْكَ يَتِيمًا فَآوَىٰ"],[5]],
+["Adh-Dhuha",8,["وَوَجَدَكَ عَائِلًا فَأَغْنَىٰ","فَأَمَّا الْيَتِيمَ فَلَا تَقْهَرْ"],[8]],
+["Adh-Dhuha",10,["وَأَمَّا السَّائِلَ فَلَا تَنْهَرْ","وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ"],[10]],
+["Al-Lail",5,["فَأَمَّا مَنْ أَعْطَىٰ وَاتَّقَىٰ","وَصَدَّقَ بِالْحُسْنَىٰ"],[5]],
+["Al-Lail",10,["فَسَنُيَسِّرُهُ لِلْعُسْرَىٰ","وَمَا يُغْنِي عَنْهُ مَالُهُ إِذَا تَرَدَّىٰ"],[10]],
+["Al-Lail",14,["فَأَنذَرْتُكُمْ نَارًا تَلَظَّىٰ","لَا يَصْلَاهَا إِلَّا الْأَشْقَى"],[14]],
+["Al-Lail",20,["إِلَّا ابْتِغَاءَ وَجْهِ رَبِّهِ الْأَعْلَىٰ","وَلَسَوْفَ يَرْضَىٰ"],[20]]]},
+3:{t:"Kelas 3",r:"Asy-Syams – Al-Muthaffifin",c:"#8e44ad",S:[
+["Asy-Syams",7,["وَنَفْسٍ وَمَا سَوَّاهَا","فَأَلْهَمَهَا فُجُورَهَا وَتَقْوَاهَا","قَدْ أَفْلَحَ مَن زَكَّاهَا"],[7,8]],
+["Al-Balad",11,["فَلَا اقْتَحَمَ الْعَقَبَةَ","وَمَا أَدْرَاكَ مَا الْعَقَبَةُ","فَكُّ رَقَبَةٍ"],[11,12]],
+["Al-Fajr",7,["إِرَمَ ذَاتِ الْعِمَادِ","الَّتِي لَمْ يُخْلَقْ مِثْلُهَا فِي الْبِلَادِ"],[7]],
+["Al-Fajr",28,["ارْجِعِي إِلَىٰ رَبِّكِ رَاضِيَةً مَّرْضِيَّةً","فَادْخُلِي فِي عِبَادِي","وَادْخُلِي جَنَّتِي"],[28,29]],
+["Al-Ghasyiyah",6,["لَّيْسَ لَهُمْ طَعَامٌ إِلَّا مِن ضَرِيعٍ","لَّا يُسْمِنُ وَلَا يُغْنِي مِن جُوعٍ"],[6]],
+["Al-Ghasyiyah",18,["وَإِلَى السَّمَاءِ كَيْفَ رُفِعَتْ","وَإِلَى الْجِبَالِ كَيْفَ نُصِبَتْ"],[18]],
+["Al-A‘la",16,["بَلْ تُؤْثِرُونَ الْحَيَاةَ الدُّنْيَا","وَالْآخِرَةُ خَيْرٌ وَأَبْقَىٰ","إِنَّ هَٰذَا لَفِي الصُّحُفِ الْأُولَىٰ","صُحُفِ إِبْرَاهِيمَ وَمُوسَىٰ"],[16,18]],
+["Ath-Thariq",5,["فَلْيَنظُرِ الْإِنسَانُ مِمَّ خُلِقَ","خُلِقَ مِن مَّاءٍ دَافِقٍ","يَخْرُجُ مِن بَيْنِ الصُّلْبِ وَالتَّرَائِبِ"],[5,6]],
+["Al-Buruj",5,["النَّارِ ذَاتِ الْوَقُودِ","إِذْ هُمْ عَلَيْهَا قُعُودٌ","وَهُمْ عَلَىٰ مَا يَفْعَلُونَ بِالْمُؤْمِنِينَ شُهُودٌ"],[5,6]],
+["Al-Buruj",21,["بَلْ هُوَ قُرْآنٌ مَّجِيدٌ","فِي لَوْحٍ مَّحْفُوظٍ"],[21]],
+["Al-Insyiqaq",8,["فَسَوْفَ يُحَاسَبُ حِسَابًا يَسِيرًا","وَيَنقَلِبُ إِلَىٰ أَهْلِهِ مَسْرُورًا"],[8]],
+["Al-Insyiqaq",10,["وَأَمَّا مَنْ أُوتِيَ كِتَابَهُ وَرَاءَ ظَهْرِهِ","فَسَوْفَ يَدْعُو ثُبُورًا"],[10]],
+["Al-Muthaffifin",5,["لِيَوْمٍ عَظِيمٍ","يَوْمَ يَقُومُ النَّاسُ لِرَبِّ الْعَالَمِينَ"],[5]],
+["Al-Muthaffifin",8,["وَمَا أَدْرَاكَ مَا سِجِّينٌ","كِتَابٌ مَّرْقُومٌ"],[8]]]}
+};
+const G=["linear-gradient(145deg,#ff6b6b,#ee5253)","linear-gradient(145deg,#feca57,#ff9f43)","linear-gradient(145deg,#48dbfb,#0abde3)","linear-gradient(145deg,#1dd1a1,#10ac84)","linear-gradient(145deg,#a55eea,#8854d0)","linear-gradient(145deg,#ff9ff3,#f368e0)","linear-gradient(145deg,#54a0ff,#2e86de)","linear-gradient(145deg,#ff7f50,#e55039)","linear-gradient(145deg,#26de81,#20bf6b)","linear-gradient(145deg,#fd79a8,#e84393)"];
+const $=s=>document.getElementById(s);
+let cur=1,armed=false,ST={};
+function qs(k){const o=[];C[k].S.forEach(([nm,f,tx,qn])=>qn.forEach(n=>o.push({s:nm,n,q:tx[n-f],an:n+1,a:tx[n-f+1]})));return o}
+function init(k){const q=qs(k),m=q.map((_,i)=>i);for(let i=m.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[m[i],m[j]]=[m[j],m[i]]}ST[k]={q,m,u:{},p:1,c:0}}
+function render(){
+ const s=ST[cur]||(init(cur),ST[cur]),n=s.q.length,used=Object.keys(s.u).length,done=used>=n;
+ $("tabs").innerHTML=[1,2,3].map(k=>`<button class="tab t${k} ${k==cur?'on':''}" data-k="${k}">${C[k].t}<small>${C[k].r}</small></button>`).join("");
+ const lockNext=s.c>=2;
+ $("bar").innerHTML=`<div class="pn">Peserta <b>${s.p}</b></div>
+ <div class="dots">Soal: ${[0,1].map(i=>`<span class="dot ${i<s.c?'f':''}"></span>`).join("")} <span>${s.c}/2</span></div>
+ <div class="dots">Kartu tersisa: ${n-used}/${n}</div>
+ <div class="row" style="margin:0">${lockNext&&!done?'<button class="btn next" id="nx">Peserta Berikutnya ➜</button>':''}<button class="btn rst ${armed?'arm':''}" id="rs">${armed?'Yakin? Klik lagi':'🔄 Reset Kelas'}</button></div>`;
+ $("msg").textContent=done?"🎉 Semua kartu sudah terpakai. Tekan Reset Kelas untuk sesi baru.":lockNext?`✅ Peserta ${s.p} sudah mendapat 2 soal. Lanjut ke peserta berikutnya!`:`Peserta ${s.p}, silakan pilih nomor kartu (soal ke-${s.c+1})`;
+ $("grid").innerHTML=s.q.map((_,i)=>{const no=i+1,u=s.u[no];return u?`<button class="c used" disabled><b>${no}</b>Peserta ${u}</button>`:`<button class="c ${lockNext?'lock':''}" data-n="${no}" style="background:${G[i%10]}">${no}</button>`}).join("");
+}
+$("tabs").onclick=e=>{const b=e.target.closest(".tab");if(b){cur=+b.dataset.k;armed=false;render()}};
+$("bar").onclick=e=>{const s=ST[cur];
+ if(e.target.id=="nx"){s.p++;s.c=0;render()}
+ if(e.target.id=="rs"){if(armed){init(cur);armed=false}else{armed=true;setTimeout(()=>{armed=false;render()},3000)}render()}};
+$("grid").onclick=e=>{const b=e.target.closest(".c");if(!b||b.disabled||!b.dataset.n)return;
+ const s=ST[cur],no=+b.dataset.n;if(s.c>=2||s.u[no])return;
+ s.u[no]=s.p;s.c++;const q=s.q[s.m[no-1]];
+ const col=C[cur].c,i=no-1;
+ $("fr").textContent=no;$("fr").style.background=G[i%10];$("bk").style.setProperty("--cc",col);
+ $("tg").textContent=`${C[cur].t} · Peserta ${s.p} · Soal ${s.c}/2 · Kartu ${no}`;
+ $("rf").textContent=`Surah ${q.s} ayat ${q.n}`;$("qa").textContent=q.q;
+ $("al").textContent=`Kunci: ${q.s} ayat ${q.an}`;$("aa").textContent=q.a;
+ $("an").classList.remove("on");$("sb").style.display="";
+ $("cd").classList.remove("flip");$("ov").classList.add("on");
+ setTimeout(()=>$("cd").classList.add("flip"),350)};
+$("sb").onclick=()=>{$("an").classList.add("on");$("sb").style.display="none"};
+$("cb").onclick=()=>{$("ov").classList.remove("on");$("cd").classList.remove("flip");render()};
+render();
+</script>
+</body>
+</html>
